@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Particle Portrait — Shradha Khapra</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/": "./vendor/three/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div class="stage-pill" id="stagePill">Initializing...</div>
+
+  <button class="ui-toggle" id="toggleUiBtn" title="Toggle Controls (H)">
+    Controls
+  </button>
+
+  <aside class="panel" id="controlPanel">
+    <div class="panel-header">
+      <div>
+        <h1>Particle Morph</h1>
+        <p>3D Fibonacci Sphere &rarr; Halftone Portrait</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button id="replayBtn" class="btn primary">Replay Morph</button>
+      <button id="sphereBtn" class="btn">Sphere</button>
+      <button id="faceBtn" class="btn">Portrait</button>
+    </div>
+
+    <div class="field">
+      <label for="nameInput">Bottom Name Text</label>
+      <input id="nameInput" type="text" value="SHRADHA KHAPRA" maxlength="28" placeholder="Enter name..." />
+    </div>
+
+    <div class="field">
+      <label for="photoInput">Upload Any Photo</label>
+      <label class="file-btn" for="photoInput">
+        <span>Choose Portrait Image</span>
+        <input id="photoInput" type="file" accept="image/*" />
+      </label>
+      <label class="checkbox-row">
+        <input id="vignetteCheck" type="checkbox" checked />
+        <span>Auto-fade outer background (for new uploads)</span>
+      </label>
+    </div>
+
+    <div class="sliders">
+      <div class="slider-field">
+        <div class="slider-head">
+          <span>Dot Density</span>
+          <span id="densityVal">Medium</span>
+        </div>
+        <input id="densityRange" type="range" min="1" max="3" step="1" value="2" />
+      </div>
+
+      <div class="slider-field">
+        <div class="slider-head">
+          <span>Dot Size</span>
+          <span id="sizeVal">1.0x</span>
+        </div>
+        <input id="sizeRange" type="range" min="0.5" max="2.0" step="0.1" value="1.0" />
+      </div>
+
+      <div class="slider-field">
+        <div class="slider-head">
+          <span>Threshold (Bg Cut)</span>
+          <span id="threshVal">0.08</span>
+        </div>
+        <input id="threshRange" type="range" min="0.02" max="0.35" step="0.01" value="0.08" />
+      </div>
+
+      <div class="slider-field">
+        <div class="slider-head">
+          <span>3D Depth Relief</span>
+          <span id="depthVal">1.2</span>
+        </div>
+        <input id="depthRange" type="range" min="0" max="3.0" step="0.1" value="1.2" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Particle Theme</label>
+      <div class="swatches" id="swatches">
+        <button class="swatch active" data-color="#f7ead6" data-glow="#ffd9a0" title="Warm Pearl" style="background:#f7ead6"></button>
+        <button class="swatch" data-color="#ffffff" data-glow="#cfe8ff" title="Pure Ice" style="background:#ffffff"></button>
+        <button class="swatch" data-color="#ffd584" data-glow="#ff9f43" title="Champagne Gold" style="background:#ffd584"></button>
+        <button class="swatch" data-color="#a5f3fc" data-glow="#38bdf8" title="Cyan Hologram" style="background:#a5f3fc"></button>
+      </div>
+    </div>
+
+    <p class="hint">Drag to rotate &bull; Scroll to zoom &bull; Hover to ripple</p>
+  </aside>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
